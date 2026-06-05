@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------- */
+/*  Suba design tokens — warm, premium, distinctly Sri Lankan.             */
+/*  Cream canvas · deep teal · saffron/terracotta accents.                 */
+/* ----------------------------------------------------------------------- */
+@theme {
+  --color-cream: #f6f1e7;
+  --color-cream-deep: #efe7d6;
+  --color-ink: #1f2421;
+  --color-ink-soft: #4a524c;
+
+  --color-teal: #0f5e57;
+  --color-teal-deep: #0a443f;
+  --color-teal-soft: #def0ec;
+
+  --color-saffron: #e7902b;
+  --color-terracotta: #c75b39;
+  --color-rose: #d96a86;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Warm ambient background — soft saffron + teal glows on cream. */
+.suba-bg {
+  background:
+    radial-gradient(60rem 40rem at 12% -10%, rgba(231, 144, 43, 0.16), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 0%, rgba(15, 94, 87, 0.14), transparent 55%),
+    radial-gradient(40rem 40rem at 50% 120%, rgba(217, 106, 134, 0.12), transparent 60%),
+    var(--color-cream);
+}
+
+/* Thin, tasteful scrollbars. */
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 94, 87, 0.3) transparent;
+}
+.scroll-area::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(15, 94, 87, 0.28);
+  border-radius: 99px;
+}
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Hide scrollbar for horizontal product rails while keeping scroll. */
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ------------------------------ animations ------------------------------ */
+@keyframes suba-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: suba-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes suba-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-pop {
+  animation: suba-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes suba-blink {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.dot {
+  animation: suba-blink 1.3s infinite ease-in-out both;
+}
+
+@keyframes suba-shimmer {
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 94, 87, 0.06) 25%,
+    rgba(15, 94, 87, 0.14) 37%,
+    rgba(15, 94, 87, 0.06) 63%
+  );
+  background-size: 200% 100%;
+  animation: suba-shimmer 1.4s infinite;
+}
+
+@keyframes suba-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: suba-spin 0.9s linear infinite;
+}
+
+/* Pretty, compact rendering of the assistant's markdown-ish text. */
+.prose-suba p {
+  margin: 0.4em 0;
+}
+.prose-suba strong {
+  font-weight: 650;
+  color: var(--color-teal-deep);
+}
+.prose-suba a {
+  color: var(--color-terracotta);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-suba ul {
+  margin: 0.4em 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.prose-suba li {
+  margin: 0.2em 0;
+}
